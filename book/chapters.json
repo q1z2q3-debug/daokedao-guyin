@@ -1,0 +1,102 @@
+{
+ "title": "润泽说 道可道之古音十二種",
+ "vols": [
+  {
+   "idx": 1,
+   "slug": "zhuanzhuguyinlve",
+   "name": "轉注古音略",
+   "author": "明 楊慎",
+   "juan": "五卷　百五韻",
+   "n": 113
+  },
+  {
+   "idx": 2,
+   "slug": "guyincongmu",
+   "name": "古音叢目",
+   "author": "明 楊慎",
+   "juan": "五卷　百韻叢目",
+   "n": 106
+  },
+  {
+   "idx": 3,
+   "slug": "guyinlieyao",
+   "name": "古音獵要",
+   "author": "明 楊慎",
+   "juan": "五卷　約取之要",
+   "n": 83
+  },
+  {
+   "idx": 4,
+   "slug": "guyinyu",
+   "name": "古音餘",
+   "author": "明 楊慎",
+   "juan": "五卷　引而後辨",
+   "n": 111
+  },
+  {
+   "idx": 5,
+   "slug": "guyinlveli",
+   "name": "古音略例",
+   "author": "明 楊慎",
+   "juan": "一卷　略例四十四",
+   "n": 50
+  },
+  {
+   "idx": 6,
+   "slug": "qusongguyinyi",
+   "name": "屈宋古音義",
+   "author": "明 陳第",
+   "juan": "三卷　廿八篇",
+   "n": 33
+  },
+  {
+   "idx": 7,
+   "slug": "yinlun",
+   "name": "音論",
+   "author": "崑山 顧炎武",
+   "juan": "三卷　十四目",
+   "n": 20
+  },
+  {
+   "idx": 8,
+   "slug": "shibenyin",
+   "name": "詩本音",
+   "author": "崑山 顧炎武",
+   "juan": "十卷　三百五篇",
+   "n": 29
+  },
+  {
+   "idx": 9,
+   "slug": "yiyin",
+   "name": "易音",
+   "author": "崑山 顧炎武",
+   "juan": "三卷　六十四卦",
+   "n": 73
+  },
+  {
+   "idx": 10,
+   "slug": "tangyunzheng",
+   "name": "唐韻正",
+   "author": "崑山 顧炎武",
+   "juan": "十七卷　二百六韻",
+   "n": 194
+  },
+  {
+   "idx": 11,
+   "slug": "guyinbiao",
+   "name": "古音表",
+   "author": "崑山 顧炎武",
+   "juan": "二卷　古音十部",
+   "n": 18
+  },
+  {
+   "idx": 12,
+   "slug": "yunbuzheng",
+   "name": "韻補正",
+   "author": "崑山 顧炎武",
+   "juan": "一卷　四類之正",
+   "n": 44
+  }
+ ],
+ "total_lessons": 874
+}
