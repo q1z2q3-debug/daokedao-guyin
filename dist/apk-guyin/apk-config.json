@@ -1,0 +1,25 @@
+{
+  "slug": "guyin",
+  "out": "daokedao-guyin",
+  "package": "com.runze.daokedaoguyin",
+  "app_name": "润泽说 道可道之古音十二種",
+  "version_code": 1000,
+  "version_name": "0.1.0",
+  "docs": "docs",
+  "entry": "index.html",
+  "copy_files": ["index.html", "mulu.html", "xu.html", "tiyu.html"],
+  "copy_dirs": [["vol", []], ["assets", []]],
+  "site_prefixes": [
+    "https://q1z2q3-debug.github.io/daokedao-guyin/",
+    "https://q1z2q3-debug.github.io/daokedao-guyin",
+    "/daokedao-guyin/"
+  ],
+  "bare_index_fix": true,
+  "strip_blocks": [["<!-- apk-dl:start -->", "<!-- apk-dl:end -->"]],
+  "strip_hrefs": ["sitemap.xml", "robots.txt", "manifest.webmanifest", "og.png", "apple-touch-icon.png"],
+  "strip_link_regex": ["fonts/css2"],
+  "font": {
+    "family": "RunzeSerif",
+    "weights": {}
+  }
+}

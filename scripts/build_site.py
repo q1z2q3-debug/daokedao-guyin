@@ -75,6 +75,20 @@ def md2para(md: str) -> str:
     return '\n'.join(out)
 
 
+def apk_block(out, ver):
+    """首页下载块；包不在则不返回，只留空串。灌资产时按 apk-dl 标记整段剥除。"""
+    apk = DST / 'docs' / 'dl' / f'{out}-v{ver}.apk'
+    if not apk.exists():
+        return ''
+    import hashlib
+    h = hashlib.sha256(apk.read_bytes()).hexdigest()
+    mb = apk.stat().st_size / 1048576
+    return (f'<!-- apk-dl:start --><h2 id="apk">離線讀本（安卓）</h2>'
+            f'<p><a class="dl" href="dl/{out}-v{ver}.apk">下載 古音十二種·合册 APK（{mb:.1f} MB）</a></p>'
+            f'<p class="small">零權限、斷網可讀、內嵌宋體；十二卷 {0} 課盡在一包。<br>'
+            f'SHA-256：<code>{h}</code></p><!-- apk-dl:end -->')
+
+
 def main():
     vols_meta = []
     mulu_all = []
@@ -104,7 +118,7 @@ def main():
         ty = (bdst / '體例.md').read_text(encoding='utf-8') if (bdst / '體例.md').exists() else ''
         # 卷首页
         toc = '\n'.join(
-            f'<p><a href="k/{it["file"]}">第{it["no"]:03d}课　{it["title"]}</a></p>'
+            f'<p><a href="k/{it["file"][:-3]}.html">第{it["no"]:03d}课　{it["title"]}</a></p>'
             for it in ch['items'])
         body = (f'<div class="meta">卷{idx}　{name}　{author}　·　{juan}　·　v0.1.0</div>'
                 f'<p style="text-align:center;font-size:14px"><a href="../../index.html">总目</a> · '
@@ -114,7 +128,7 @@ def main():
             page(f'卷{idx}　{name}｜润泽说 道可道之古音十二種', f'{author}《{name}》，{juan}',
                  f'vol/{slug}/', body, root='../../'), encoding='utf-8')
         vols_meta.append(dict(idx=idx, slug=slug, name=name, author=author, juan=juan,
-                              n=len(pages), lessons=[(it['no'], it['title'], it['file']) for it in ch['items']]))
+                              n=len(pages), lessons=[(it['no'], it['title'], it['file'][:-3] + '.html') for it in ch['items']]))
         print(f'卷{idx} {name}: {len(pages)} 课')
 
     # 总目
@@ -133,7 +147,8 @@ def main():
             '陳第五卷之前一書（屈宋古音義）以篇定讀；顧炎武五書（音論、詩本音、易音、唐韻正、古音表）立法、行法、正韻、總分；'
             '韻補正則正吳棫之失。十二卷合觀，古音之學自明而清，脈絡可尋。</p>'
             f'<h2>十二卷</h2><table><tr><th>卷</th><th>書</th><th>撰人</th><th>卷次</th><th>課數</th></tr>{rows}</table>'
-            '<p class="small">口径：课数为本册实落页数（由 <code>docs/vol/*/k/</code> 实数得出），不取书目自报。</p>')
+            f'<p class="small">口径：课数为本册实落页数（由 <code>docs/vol/*/k/</code> 实数得出），不取书目自报。</p>'
+            + apk_block('daokedao-guyin', '0.1.0').replace('{0}', str(total)))
     (DST / 'docs' / 'index.html').write_text(
         page('润泽说 道可道之古音十二種', f'古音十二种同源整理本，十二卷 {total} 课', '', body),
         encoding='utf-8')
@@ -141,7 +156,7 @@ def main():
     # 全册课目
     blocks = []
     for v in vols_meta:
-        toc = '\n'.join(f'<p><a href="vol/{v["slug"]}/k/{f}">第{n:03d}课　{t}</a></p>'
+        toc = '\n'.join(f'<p><a href="vol/{v["slug"]}/k/{f[:-3]}.html">第{n:03d}课　{t}</a></p>'
                         for n, t, f in v['lessons'])
         blocks.append(f'<h2 id="v{v["idx"]}">卷{v["idx"]}　{v["name"]}（{v["n"]} 课）</h2><div class="toc">{toc}</div>')
     body = f'<div class="meta">全册 {total} 课</div><p><a href="index.html">总目</a></p>' + '\n'.join(blocks)
